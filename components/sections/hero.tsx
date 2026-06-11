@@ -4,126 +4,83 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { FeatureBadges } from './feature-badges'
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-background via-background to-background/95 pt-20">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{
-            background: [
-              'radial-gradient(circle at 20% 50%, rgba(0, 179, 166, 0.15) 0%, transparent 50%)',
-              'radial-gradient(circle at 80% 50%, rgba(79, 195, 247, 0.15) 0%, transparent 50%)',
-              'radial-gradient(circle at 20% 50%, rgba(0, 179, 166, 0.15) 0%, transparent 50%)',
-            ],
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute inset-0"
+    <section className="relative w-full h-screen overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/images/beach-resort.png"
+          alt="Discover Your Perfect Destination"
+          fill
+          className="object-cover"
+          priority
         />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-black/40" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-8 pt-20">
-          {/* Left content */}
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+      {/* Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-8">
+        {/* Main headline and description */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-center max-w-3xl"
+        >
+          <h1 className="font-jakarta text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 text-balance">
+            Discover Your Perfect Destination
+          </h1>
+          <p className="text-lg sm:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+            Transform tourism experiences with data-driven strategy and proven expertise
+          </p>
+        </motion.div>
+
+        {/* Search and CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          className="flex flex-col sm:flex-row gap-3 w-full max-w-2xl mb-12"
+        >
+          <input
+            type="text"
+            placeholder="What destination are you planning?"
+            className="flex-1 px-6 py-3 rounded-lg bg-white/95 text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+          <Button
+            asChild
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 rounded-lg whitespace-nowrap"
           >
-            <div className="space-y-8">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="inline-block rounded-full bg-accent/10 px-4 py-2 text-sm font-medium text-accent border border-accent/20"
-              >
-                Strategic Tourism Consultancy
-              </motion.div>
+            <Link href="#services">Search</Link>
+          </Button>
+        </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.8 }}
-                className="font-jakarta text-5xl font-bold leading-tight text-foreground lg:text-6xl text-balance"
-              >
-                Data-Driven Tourism Growth
-              </motion.h1>
+        {/* Feature badges */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          className="w-full"
+        >
+          <FeatureBadges />
+        </motion.div>
+      </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.8 }}
-                className="text-lg text-muted-foreground max-w-md"
-              >
-                We partner with tourism destinations and organizations to unlock strategic growth through data analysis, innovation, and proven methodologies.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-                className="flex flex-wrap gap-4"
-              >
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-accent hover:bg-accent/90 text-white font-semibold"
-                >
-                  <Link href="#approach">Explore Our Approach</Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="border-border hover:bg-muted text-foreground"
-                >
-                  <Link href="#case-studies">View Case Studies</Link>
-                </Button>
-              </motion.div>
-
-              {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1 }}
-                className="grid grid-cols-2 gap-6 pt-8"
-              >
-                <div>
-                  <div className="text-3xl font-bold text-accent">50+</div>
-                  <p className="text-sm text-muted-foreground">Destinations Transformed</p>
-                </div>
-                <div>
-                  <div className="text-3xl font-bold text-accent">$2.3B</div>
-                  <p className="text-sm text-muted-foreground">Tourism Revenue Impacted</p>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Right visual element */}
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="hidden lg:flex items-center justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, 20, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative w-full h-96 rounded-2xl overflow-hidden shadow-2xl"
-            >
-              <Image
-                src="/images/beach-resort.png"
-                alt="Tropical Beach Resort - MyTravel Tourism"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent" />
-            </motion.div>
-          </motion.div>
+      {/* Scroll indicator */}
+      <motion.div
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+      >
+        <div className="w-6 h-10 border-2 border-white rounded-full flex items-start justify-center p-2">
+          <motion.div className="w-1 h-2 bg-white rounded-full" />
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

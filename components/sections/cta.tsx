@@ -6,19 +6,8 @@ import Link from 'next/link'
 
 export function CTASection() {
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-background via-background to-foreground">
-      {/* Animated background */}
-      <motion.div
-        animate={{ opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 6, repeat: Infinity }}
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 30% 50%, rgba(0, 179, 166, 0.3) 0%, transparent 40%), radial-gradient(circle at 70% 50%, rgba(79, 195, 247, 0.3) 0%, transparent 40%)',
-        }}
-      />
-
-      <div className="mx-auto max-w-4xl relative z-10">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,12 +16,11 @@ export function CTASection() {
           className="text-center space-y-8"
         >
           <div>
-            <h2 className="font-jakarta text-5xl font-bold text-foreground text-balance mb-4">
+            <h2 className="font-jakarta text-4xl font-bold mb-4">
               Ready to Transform Your Destination?
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Let&apos;s discuss how MyTravel can unlock growth, resilience, and sustainable tourism success
-              for your organization.
+            <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto">
+              Let&apos;s discuss how MyTravel can unlock growth and sustainable tourism success for your organization.
             </p>
           </div>
 
@@ -46,43 +34,38 @@ export function CTASection() {
             <Button
               asChild
               size="lg"
-              className="bg-accent hover:bg-accent/90 text-white font-semibold px-8 py-6 text-base"
+              className="bg-accent hover:bg-accent/90 text-white font-semibold px-8"
             >
               <Link href="mailto:hello@mytravel.com">Get in Touch</Link>
             </Button>
             <Button
               asChild
-              variant="outline"
               size="lg"
-              className="border-border hover:bg-muted text-foreground font-semibold px-8 py-6 text-base"
+              className="bg-primary-foreground hover:bg-primary-foreground/90 text-primary font-semibold px-8"
             >
-              <Link href="#services">Explore Services</Link>
+              <Link href="#services">Learn More</Link>
             </Button>
           </motion.div>
 
-          {/* Quick contact info */}
+          {/* Contact info */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
             viewport={{ once: true }}
-            className="flex flex-col sm:flex-row gap-8 justify-center text-sm text-muted-foreground pt-8"
+            className="flex flex-col sm:flex-row gap-8 justify-center text-sm pt-8 border-t border-primary-foreground/20"
           >
             <div>
-              <p className="font-semibold text-foreground mb-1">Email</p>
-              <a href="mailto:hello@mytravel.com" className="hover:text-accent transition-colors">
+              <p className="font-semibold mb-1">Email</p>
+              <a href="mailto:hello@mytravel.com" className="text-primary-foreground/80 hover:text-accent transition-colors">
                 hello@mytravel.com
               </a>
             </div>
             <div>
-              <p className="font-semibold text-foreground mb-1">Phone</p>
-              <a href="tel:+1-555-0123" className="hover:text-accent transition-colors">
+              <p className="font-semibold mb-1">Phone</p>
+              <a href="tel:+1-555-0123" className="text-primary-foreground/80 hover:text-accent transition-colors">
                 +1 (555) 0123
               </a>
-            </div>
-            <div>
-              <p className="font-semibold text-foreground mb-1">Office</p>
-              <p>San Francisco, CA</p>
             </div>
           </motion.div>
         </motion.div>

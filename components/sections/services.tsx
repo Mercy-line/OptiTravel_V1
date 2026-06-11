@@ -3,33 +3,29 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ScrollReveal } from '@/components/animations/scroll-reveal'
-import { AnimatedCard } from '@/components/animations/animated-card'
-import { BarChart3, TrendingUp, Users, Lightbulb } from 'lucide-react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 const services = [
   {
-    icon: BarChart3,
     title: 'Strategic Analytics',
     description:
-      'Deep-dive analysis of tourism markets, visitor flows, and economic impact to inform strategic decisions.',
+      'Deep-dive analysis of tourism markets, visitor flows, and economic impact to inform strategic decisions and unlock growth opportunities.',
     image: '/images/mountain-park.png',
   },
   {
-    icon: TrendingUp,
     title: 'Growth Planning',
     description:
       'Custom roadmaps for sustainable tourism development aligned with destination goals and market opportunities.',
     image: '/images/luxury-hotel.png',
   },
   {
-    icon: Users,
     title: 'Stakeholder Engagement',
     description:
       'Workshops and collaborative programs to build consensus and drive implementation across tourism ecosystems.',
     image: '/images/cultural-tourism.png',
   },
   {
-    icon: Lightbulb,
     title: 'Innovation Strategy',
     description:
       'Emerging technologies and sustainable practices to enhance visitor experiences and operational efficiency.',
@@ -39,49 +35,70 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-24 px-4 sm:px-6 lg:px-8 bg-background">
-      <div className="mx-auto max-w-7xl">
-        <ScrollReveal>
-          <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-block rounded-full bg-accent/10 px-4 py-2 text-sm font-medium text-accent border border-accent/20 mb-4"
-            >
-              Our Services
-            </motion.div>
-            <h2 className="font-jakarta text-4xl font-bold text-foreground text-balance mb-6">
-              Comprehensive Tourism Solutions
-            </h2>
+    <section id="services" className="py-20 bg-background">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <ScrollReveal direction="up">
+          <div className="mb-16 text-center">
+            <h2 className="font-jakarta text-4xl font-bold text-foreground mb-4">Our Services</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We deliver integrated services designed to accelerate tourism growth and build resilient
-              destination strategies.
+              Comprehensive tourism solutions tailored to your destination&apos;s unique needs
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, index) => {
-            const Icon = service.icon
-            return (
-              <AnimatedCard key={index} index={index} delay={0.2}>
-                <div className="relative h-48 mb-4 rounded-lg overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <motion.div whileHover={{ scale: 1.1 }} className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6 text-accent" />
+        {/* Services - Alternating layout */}
+        <div className="space-y-20">
+          {services.map((service, index) => (
+            <ScrollReveal
+              key={index}
+              direction={index % 2 === 0 ? 'left' : 'right'}
+            >
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 0.6 }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
+              >
+                {/* Image - alternates position */}
+                <motion.div
+                  className={index % 2 === 1 ? 'md:order-2' : ''}
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-lg">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 </motion.div>
-                <h3 className="font-jakarta font-bold text-foreground mb-2">{service.title}</h3>
-                <p className="text-sm text-muted-foreground">{service.description}</p>
-              </AnimatedCard>
-            )
-          })}
+
+                {/* Content */}
+                <motion.div
+                  className={index % 2 === 1 ? 'md:order-1' : ''}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <h3 className="font-jakarta text-3xl font-bold text-foreground mb-4">
+                    {service.title}
+                  </h3>
+                  <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                    {service.description}
+                  </p>
+                  <Button
+                    asChild
+                    className="bg-accent hover:bg-accent/90 text-white font-semibold px-8 py-2"
+                  >
+                    <Link href="#contact">Learn More</Link>
+                  </Button>
+                </motion.div>
+              </motion.div>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>
