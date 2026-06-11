@@ -38,7 +38,7 @@ export default function DashboardSidebar({ user }: { user: User }) {
             MT
           </div>
           <div>
-            <h1 className="font-jakarta font-bold text-lg text-primary">MyTravel</h1>
+            <h1 className="font-jakarta font-bold text-lg text-primary">OptiTravel</h1>
             <p className="text-xs text-muted-foreground">
               {user.role === 'admin' ? 'Admin Panel' : 'Client Portal'}
             </p>

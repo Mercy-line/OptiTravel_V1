@@ -8,7 +8,7 @@ export default function ClientOverview() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-jakarta font-bold text-primary">Welcome to Your Dashboard</h1>
-        <p className="text-muted-foreground mt-1">Manage your requests and feedback with MyTravel</p>
+        <p className="text-muted-foreground mt-1">Manage your requests and feedback with OptiTravel</p>
       </div>
 
       {/* Main Actions */}
@@ -86,7 +86,7 @@ export default function ClientOverview() {
           <div className="space-y-3">
             <div>
               <p className="text-sm font-medium text-primary">Email</p>
-              <p className="text-sm text-accent">support@mytravel.com</p>
+              <p className="text-sm text-accent">support@optitravel.com</p>
             </div>
             <div>
               <p className="text-sm font-medium text-primary">Response Time</p>

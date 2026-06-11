@@ -21,7 +21,7 @@ export default function ContentManagementPage() {
       {
         id: '1',
         section: 'Hero',
-        title: 'MyTravel - Tourism Strategy Consultancy',
+        title: 'OptiTravel - Tourism Strategy Consultancy',
         description: 'Data-driven tourism consultancy for strategic growth and resilience',
         lastEdited: new Date().toLocaleDateString(),
       },
@@ -43,7 +43,7 @@ export default function ContentManagementPage() {
         id: '4',
         section: 'Team',
         title: 'Leadership Team',
-        description: 'Meet the experts behind MyTravel',
+        description: 'Meet the experts behind OptiTravel',
         lastEdited: new Date().toLocaleDateString(),
       },
     ]

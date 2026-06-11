@@ -19,9 +19,9 @@ export default function AdminOverview() {
   })
 
   useEffect(() => {
-    const leads = JSON.parse(localStorage.getItem('mytravel_leads') || '[]')
-    const users = JSON.parse(localStorage.getItem('mytravel_users') || '[]')
-    const analytics = JSON.parse(localStorage.getItem('mytravel_analytics') || '{"pageViews": 1250}')
+    const leads = JSON.parse(localStorage.getItem('optitravel_leads') || '[]')
+    const users = JSON.parse(localStorage.getItem('optitravel_users') || '[]')
+    const analytics = JSON.parse(localStorage.getItem('optitravel_analytics') || '{"pageViews": 1250}')
 
     setStats({
       totalLeads: leads.length,
@@ -71,7 +71,7 @@ export default function AdminOverview() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-jakarta font-bold text-primary">Dashboard</h1>
-        <p className="text-muted-foreground mt-1">Overview of your MyTravel operations</p>
+        <p className="text-muted-foreground mt-1">Overview of your OptiTravel operations</p>
       </div>
 
       {/* Stats Grid */}

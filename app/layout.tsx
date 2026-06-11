@@ -8,7 +8,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: '--font-jakarta', subsets: ['latin
 const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'MyTravel - Tourism Strategy Consultancy',
+  title: 'OptiTravel - Tourism Strategy Consultancy',
   description: 'Data-driven tourism consultancy for strategic growth and resilience',
   generator: 'v0.app',
   icons: {

@@ -20,7 +20,7 @@ export function CTASection() {
               Ready to Transform Your Destination?
             </h2>
             <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto">
-              Let&apos;s discuss how MyTravel can unlock growth and sustainable tourism success for your organization.
+              Let&apos;s discuss how OptiTravel can unlock growth and sustainable tourism success for your organization.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export function CTASection() {
               size="lg"
               className="bg-accent hover:bg-accent/90 text-white font-semibold px-8"
             >
-              <Link href="mailto:hello@mytravel.com">Get in Touch</Link>
+              <Link href="mailto:hello@optitravel.com">Get in Touch</Link>
             </Button>
             <Button
               asChild
@@ -57,8 +57,8 @@ export function CTASection() {
           >
             <div>
               <p className="font-semibold mb-1">Email</p>
-              <a href="mailto:hello@mytravel.com" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                hello@mytravel.com
+              <a href="mailto:hello@optitravel.com" className="text-primary-foreground/80 hover:text-accent transition-colors">
+                hello@optitravel.com
               </a>
             </div>
             <div>

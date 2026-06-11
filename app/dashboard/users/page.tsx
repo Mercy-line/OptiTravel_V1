@@ -27,7 +27,7 @@ export default function UsersPage() {
       {
         id: 'admin-001',
         name: 'Admin User',
-        email: 'admin@mytravel.com',
+        email: 'admin@optitravel.com',
         role: 'admin',
         status: 'active',
         joinDate: '2024-01-15',
@@ -35,13 +35,13 @@ export default function UsersPage() {
       {
         id: 'client-001',
         name: 'Client User',
-        email: 'client@mytravel.com',
+        email: 'client@optitravel.com',
         role: 'client',
         status: 'active',
         joinDate: '2024-02-20',
       },
     ]
-    const stored = localStorage.getItem('mytravel_users')
+    const stored = localStorage.getItem('optitravel_users')
     setUsers(stored ? JSON.parse(stored) : defaultUsers)
   }, [])
 
@@ -57,7 +57,7 @@ export default function UsersPage() {
       }
       const updatedUsers = [...users, newUser]
       setUsers(updatedUsers)
-      localStorage.setItem('mytravel_users', JSON.stringify(updatedUsers))
+      localStorage.setItem('optitravel_users', JSON.stringify(updatedUsers))
       setFormData({ name: '', email: '', role: 'client' })
       setIsAddingUser(false)
     }
@@ -66,7 +66,7 @@ export default function UsersPage() {
   const handleDeleteUser = (userId: string) => {
     const updatedUsers = users.filter((u) => u.id !== userId)
     setUsers(updatedUsers)
-    localStorage.setItem('mytravel_users', JSON.stringify(updatedUsers))
+    localStorage.setItem('optitravel_users', JSON.stringify(updatedUsers))
   }
 
   const handleToggleStatus = (userId: string, newStatus: 'active' | 'inactive') => {
@@ -74,7 +74,7 @@ export default function UsersPage() {
       u.id === userId ? { ...u, status: newStatus } : u
     )
     setUsers(updatedUsers)
-    localStorage.setItem('mytravel_users', JSON.stringify(updatedUsers))
+    localStorage.setItem('optitravel_users', JSON.stringify(updatedUsers))
   }
 
   return (

@@ -36,7 +36,7 @@ export default function LoginPage() {
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-3xl font-bold text-primary mb-2 font-jakarta">
-              MyTravel
+              OptiTravel
             </h1>
             <p className="text-muted-foreground">Sign in to your account</p>
           </div>
@@ -45,10 +45,10 @@ export default function LoginPage() {
           <div className="mb-6 p-4 bg-accent/10 border border-accent/20 rounded-lg text-sm">
             <p className="text-accent font-medium mb-2">Demo Credentials:</p>
             <p className="text-muted-foreground text-xs mb-1">
-              <strong>Admin:</strong> admin@mytravel.com / admin123
+              <strong>Admin:</strong> admin@optitravel.com / admin123
             </p>
             <p className="text-muted-foreground text-xs">
-              <strong>Client:</strong> client@mytravel.com / client123
+              <strong>Client:</strong> client@optitravel.com / client123
             </p>
           </div>
 

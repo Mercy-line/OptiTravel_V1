@@ -3,7 +3,7 @@ import { ServicesSection } from '@/components/sections/services'
 import { CaseStudiesSection } from '@/components/sections/case-studies'
 import { ApproachSection } from '@/components/sections/approach'
 import { DataInsightsSection } from '@/components/sections/data-insights'
-import { WhyMyTravelSection } from '@/components/sections/why-mytravel'
+import { WhyOptiTravelSection } from '@/components/sections/why-optitravel'
 import { LeadershipSection } from '@/components/sections/leadership'
 import { CTASection } from '@/components/sections/cta'
 import { FooterSection } from '@/components/sections/footer'
@@ -16,7 +16,7 @@ export default function Page() {
       <CaseStudiesSection />
       <ApproachSection />
       <DataInsightsSection />
-      <WhyMyTravelSection />
+      <WhyOptiTravelSection />
       <LeadershipSection />
       <CTASection />
       <FooterSection />

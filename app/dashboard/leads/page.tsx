@@ -21,7 +21,7 @@ export default function LeadsPage() {
   const [filter, setFilter] = useState('all')
 
   useEffect(() => {
-    const stored = localStorage.getItem('mytravel_leads')
+    const stored = localStorage.getItem('optitravel_leads')
     const defaultLeads: Lead[] = [
       {
         id: '1',
@@ -59,7 +59,7 @@ export default function LeadsPage() {
         lead.id === leadId ? { ...lead, read: true } : lead
       )
     )
-    localStorage.setItem('mytravel_leads', JSON.stringify(leads))
+    localStorage.setItem('optitravel_leads', JSON.stringify(leads))
   }
 
   const handleStatusChange = (leadId: string, status: 'new' | 'in-progress' | 'resolved') => {
@@ -67,7 +67,7 @@ export default function LeadsPage() {
       lead.id === leadId ? { ...lead, status } : lead
     )
     setLeads(updatedLeads)
-    localStorage.setItem('mytravel_leads', JSON.stringify(updatedLeads))
+    localStorage.setItem('optitravel_leads', JSON.stringify(updatedLeads))
     
     if (selectedLead?.id === leadId) {
       setSelectedLead({ ...selectedLead, status })
@@ -82,7 +82,7 @@ export default function LeadsPage() {
           : lead
       )
       setLeads(updatedLeads)
-      localStorage.setItem('mytravel_leads', JSON.stringify(updatedLeads))
+      localStorage.setItem('optitravel_leads', JSON.stringify(updatedLeads))
       setReply('')
     }
   }

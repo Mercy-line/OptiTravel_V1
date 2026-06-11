@@ -21,16 +21,16 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 const MOCK_USERS = {
-  'admin@mytravel.com': {
+  'admin@optitravel.com': {
     id: 'admin-001',
-    email: 'admin@mytravel.com',
+    email: 'admin@optitravel.com',
     password: 'admin123',
     role: 'admin' as UserRole,
     name: 'Admin User',
   },
-  'client@mytravel.com': {
+  'client@optitravel.com': {
     id: 'client-001',
-    email: 'client@mytravel.com',
+    email: 'client@optitravel.com',
     password: 'client123',
     role: 'client' as UserRole,
     name: 'Client User',
@@ -42,12 +42,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('mytravel_user')
+    const storedUser = localStorage.getItem('optitravel_user')
     if (storedUser) {
       try {
         setUser(JSON.parse(storedUser))
       } catch {
-        localStorage.removeItem('mytravel_user')
+        localStorage.removeItem('optitravel_user')
       }
     }
     setIsLoading(false)
@@ -68,12 +68,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     setUser(userData)
-    localStorage.setItem('mytravel_user', JSON.stringify(userData))
+    localStorage.setItem('optitravel_user', JSON.stringify(userData))
   }
 
   const logout = () => {
     setUser(null)
-    localStorage.removeItem('mytravel_user')
+    localStorage.removeItem('optitravel_user')
   }
 
   return (

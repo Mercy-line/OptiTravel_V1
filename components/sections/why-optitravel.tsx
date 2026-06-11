@@ -14,7 +14,7 @@ const reasons = [
   'Measurable results with transparent reporting',
 ]
 
-export function WhyMyTravelSection() {
+export function WhyOptiTravelSection() {
   return (
     <section className="py-20 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -27,7 +27,7 @@ export function WhyMyTravelSection() {
               transition={{ duration: 0.6 }}
             >
               <h2 className="font-jakarta text-4xl font-bold text-foreground mb-6">
-                Why Choose MyTravel
+                Why Choose OptiTravel
               </h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
                 We combine strategic expertise, industry knowledge, and proven execution to deliver transformative results for tourism destinations worldwide.
@@ -59,7 +59,7 @@ export function WhyMyTravelSection() {
             >
               <Image
                 src="/images/wellness-resort.png"
-                alt="Why MyTravel - Partnership"
+                alt="Why OptiTravel - Partnership"
                 fill
                 className="object-cover"
               />

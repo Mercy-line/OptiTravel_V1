@@ -24,7 +24,7 @@ export function FooterSection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="font-jakarta font-bold text-2xl mb-2">MyTravel</h3>
+            <h3 className="font-jakarta font-bold text-2xl mb-2">OptiTravel</h3>
             <p className="text-sm text-primary-foreground/70">
               Data-driven tourism strategy for global destinations.
             </p>
@@ -61,8 +61,8 @@ export function FooterSection() {
           >
             <h4 className="font-jakarta font-bold mb-4">Contact</h4>
             <p className="text-sm text-primary-foreground/70 mb-2">
-              <a href="mailto:hello@mytravel.com" className="hover:text-accent transition-colors">
-                hello@mytravel.com
+              <a href="mailto:hello@optitravel.com" className="hover:text-accent transition-colors">
+                hello@optitravel.com
               </a>
             </p>
             <p className="text-sm text-primary-foreground/70 flex items-center gap-2">
@@ -83,7 +83,7 @@ export function FooterSection() {
           viewport={{ once: true }}
           className="text-center text-sm text-primary-foreground/70"
         >
-          <p>&copy; {currentYear} MyTravel Consulting. All rights reserved.</p>
+          <p>&copy; {currentYear} OptiTravel Consulting. All rights reserved.</p>
         </motion.div>
       </div>
     </footer>
