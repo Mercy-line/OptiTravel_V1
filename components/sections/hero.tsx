@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
@@ -110,20 +111,15 @@ export function HeroSection() {
             <motion.div
               animate={{ y: [0, 20, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-              className="relative w-full h-96"
+              className="relative w-full h-96 rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent to-secondary opacity-20 blur-3xl" />
-              <div className="absolute inset-0 rounded-2xl border border-accent/30" />
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, linear: true }}
-                className="absolute top-8 left-8 w-16 h-16 rounded-lg border-2 border-accent/40"
+              <Image
+                src="/images/beach-resort.png"
+                alt="Tropical Beach Resort - MyTravel Tourism"
+                fill
+                className="object-cover"
               />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 25, repeat: Infinity, linear: true }}
-                className="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-secondary/40"
-              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent" />
             </motion.div>
           </motion.div>
         </div>

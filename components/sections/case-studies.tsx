@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ScrollReveal } from '@/components/animations/scroll-reveal'
 import { AnimatedCard } from '@/components/animations/animated-card'
@@ -16,6 +17,7 @@ const caseStudies = [
       { label: 'Revenue Uplift', value: '+62%' },
     ],
     focus: 'Strategic Repositioning & Digital Innovation',
+    image: '/images/mountain-park.png',
   },
   {
     title: 'Island Destination Transformation',
@@ -27,6 +29,7 @@ const caseStudies = [
       { label: 'Economic Impact', value: '+$450M' },
     ],
     focus: 'Market Diversification & Product Development',
+    image: '/images/beach-resort.png',
   },
   {
     title: 'Urban Tourism Revitalization',
@@ -38,6 +41,7 @@ const caseStudies = [
       { label: 'Sustainable Growth', value: '32%' },
     ],
     focus: 'Sustainable Tourism Planning & Management',
+    image: '/images/cultural-tourism.png',
   },
 ]
 
@@ -68,6 +72,14 @@ export function CaseStudiesSection() {
           {caseStudies.map((study, index) => (
             <AnimatedCard key={index} index={index} delay={0.2}>
               <div className="space-y-4 h-full flex flex-col">
+                <div className="relative h-40 rounded-lg overflow-hidden -mx-4 -mt-4">
+                  <Image
+                    src={study.image}
+                    alt={study.title}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
                 <div>
                   <h3 className="font-jakarta font-bold text-lg text-foreground mb-1">
                     {study.title}

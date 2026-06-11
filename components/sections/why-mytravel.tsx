@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ScrollReveal } from '@/components/animations/scroll-reveal'
 import { CheckCircle2 } from 'lucide-react'
@@ -94,44 +95,22 @@ export function WhyMyTravelSection() {
 
           {/* Right visual */}
           <ScrollReveal direction="right">
-            <motion.div className="relative h-96 lg:h-full">
-              <motion.div
-                animate={{
-                  background: [
-                    'linear-gradient(135deg, rgba(0, 179, 166, 0.1) 0%, rgba(79, 195, 247, 0.05) 100%)',
-                    'linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(0, 179, 166, 0.05) 100%)',
-                    'linear-gradient(135deg, rgba(0, 179, 166, 0.1) 0%, rgba(79, 195, 247, 0.05) 100%)',
-                  ],
-                }}
-                transition={{ duration: 6, repeat: Infinity }}
-                className="absolute inset-0 rounded-2xl"
-              />
-
-              <div className="absolute inset-0 rounded-2xl border border-accent/20 overflow-hidden">
-                <motion.div
-                  animate={{ y: [-10, 10, -10], x: [-5, 5, -5] }}
-                  transition={{ duration: 5, repeat: Infinity }}
-                  className="absolute inset-4 rounded-xl border-2 border-accent/30"
-                />
-                <motion.div
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 20, repeat: Infinity, linear: true }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                >
-                  <div className="w-48 h-48 rounded-full border border-secondary/40 border-dashed" />
-                </motion.div>
-              </div>
-
-              {/* Corner elements */}
-              <motion.div
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute top-8 right-8 w-8 h-8 rounded-lg border border-accent/40"
+            <motion.div 
+              className="relative h-96 lg:h-full rounded-2xl overflow-hidden shadow-2xl"
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Image
+                src="/images/wellness-resort.png"
+                alt="Wellness Resort - MyTravel Partnership"
+                fill
+                className="object-cover"
               />
               <motion.div
-                animate={{ scale: [1.1, 1, 1.1] }}
-                transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-                className="absolute bottom-8 left-8 w-6 h-6 rounded-full border border-secondary/40"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent"
               />
             </motion.div>
           </ScrollReveal>

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ScrollReveal } from '@/components/animations/scroll-reveal'
 import { AnimatedCard } from '@/components/animations/animated-card'
@@ -11,24 +12,28 @@ const services = [
     title: 'Strategic Analytics',
     description:
       'Deep-dive analysis of tourism markets, visitor flows, and economic impact to inform strategic decisions.',
+    image: '/images/mountain-park.png',
   },
   {
     icon: TrendingUp,
     title: 'Growth Planning',
     description:
       'Custom roadmaps for sustainable tourism development aligned with destination goals and market opportunities.',
+    image: '/images/luxury-hotel.png',
   },
   {
     icon: Users,
     title: 'Stakeholder Engagement',
     description:
       'Workshops and collaborative programs to build consensus and drive implementation across tourism ecosystems.',
+    image: '/images/cultural-tourism.png',
   },
   {
     icon: Lightbulb,
     title: 'Innovation Strategy',
     description:
       'Emerging technologies and sustainable practices to enhance visitor experiences and operational efficiency.',
+    image: '/images/adventure-tourism.png',
   },
 ]
 
@@ -61,6 +66,14 @@ export function ServicesSection() {
             const Icon = service.icon
             return (
               <AnimatedCard key={index} index={index} delay={0.2}>
+                <div className="relative h-48 mb-4 rounded-lg overflow-hidden">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
                 <motion.div whileHover={{ scale: 1.1 }} className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6 text-accent" />
                 </motion.div>
