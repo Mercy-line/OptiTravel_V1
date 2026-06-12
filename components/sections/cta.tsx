@@ -32,14 +32,14 @@ export function CTASection() {
             className="flex flex-col sm:flex-row gap-4 justify-center"
           >
             <Button
-              asChild
+              
               size="lg"
               className="bg-accent hover:bg-accent/90 text-white font-semibold px-8"
             >
               <Link href="mailto:hello@optitravel.com">Get in Touch</Link>
             </Button>
             <Button
-              asChild
+              
               size="lg"
               className="bg-primary-foreground hover:bg-primary-foreground/90 text-primary font-semibold px-8"
             >
@@ -64,7 +64,7 @@ export function CTASection() {
             <div>
               <p className="font-semibold mb-1">Phone</p>
               <a href="tel:+1-555-0123" className="text-primary-foreground/80 hover:text-accent transition-colors">
-                +1 (555) 0123
+                +254 722 494199
               </a>
             </div>
           </motion.div>

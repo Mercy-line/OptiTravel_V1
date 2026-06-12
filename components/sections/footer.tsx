@@ -67,7 +67,7 @@ export function FooterSection() {
             </p>
             <p className="text-sm text-primary-foreground/70 flex items-center gap-2">
               <MapPin className="w-4 h-4" />
-              San Francisco, CA
+              Nairobi, Kenya.
             </p>
           </motion.div>
         </div>

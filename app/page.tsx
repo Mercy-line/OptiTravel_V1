@@ -1,3 +1,4 @@
+"use client"
 import { HeroSection } from '@/components/sections/hero'
 import { ServicesSection } from '@/components/sections/services'
 import { CaseStudiesSection } from '@/components/sections/case-studies'
@@ -7,19 +8,21 @@ import { WhyOptiTravelSection } from '@/components/sections/why-optitravel'
 import { LeadershipSection } from '@/components/sections/leadership'
 import { CTASection } from '@/components/sections/cta'
 import { FooterSection } from '@/components/sections/footer'
+import { ProblemSection } from '@/components/sections/problem-section'
+import { SolutionBento } from '@/components/sections/solution-bento'
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-background">
       <HeroSection />
-      <ServicesSection />
-      <CaseStudiesSection />
+      <ProblemSection />
+      <SolutionBento />
       <ApproachSection />
       <DataInsightsSection />
       <WhyOptiTravelSection />
-      <LeadershipSection />
+      {/* <LeadershipSection /> */}
       <CTASection />
       <FooterSection />
     </main>
-  )
+  );
 }

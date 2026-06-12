@@ -5,26 +5,34 @@ import { ScrollReveal } from '@/components/animations/scroll-reveal'
 
 const steps = [
   {
-    number: '01',
-    title: 'Discovery & Assessment',
-    description: 'Deep analysis of current state, market dynamics, and strategic opportunities.',
+    number: "01",
+    title: "Discovery & Assessment",
+    description:
+      "Deep analysis of current state, market dynamics, and strategic opportunities.",
   },
   {
-    number: '02',
-    title: 'Strategy Development',
-    description: 'Co-creation of tourism strategy aligned with your destination vision.',
+    number: "02",
+    title: "Strategy Development",
+    description:
+      "Co-creation of tourism strategy aligned with your destination vision.",
   },
   {
-    number: '03',
-    title: 'Implementation Planning',
-    description: 'Detailed roadmaps and change management frameworks for execution.',
+    number: "03",
+    title: "Implementation Planning",
+    description:
+      "Detailed roadmaps and change management frameworks for execution.",
   },
   {
-    number: '04',
-    title: 'Execution & Monitoring',
-    description: 'Hands-on support and performance tracking to ensure results.',
+    number: "04",
+    title: "Execution & Monitoring",
+    description: "Hands-on support and performance tracking to ensure results.",
   },
-]
+  {
+    number: "05",
+    title: "Scaling",
+    description: "Monitor performance and adapt as your business grows.",
+  },
+];
 
 export function ApproachSection() {
   return (
